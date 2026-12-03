@@ -12,7 +12,6 @@ export const BlogCover = ({ post, priority = false }: { post: BlogPost; priority
     height={630}
     className="block h-auto w-full"
     loading={priority ? "eager" : "lazy"}
-    fetchPriority={priority ? "high" : undefined}
     decoding="async"
   />
 );
