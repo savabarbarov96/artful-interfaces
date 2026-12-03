@@ -1,64 +1,98 @@
-# Welcome to your Lovable project
+# AutomationAid
 
-## Project info
+AutomationAid builds practical websites, business software, and AI-assisted workflows for companies that want cleaner operations without unnecessary complexity.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+We are a transparent technology partner. That means we explain what we are building, why it matters, what it costs, and where automation is actually useful. Our goal is not to hide behind buzzwords. Our goal is to help clients understand their systems, improve them, and keep ownership of the result.
 
-## How can I edit this code?
+## What We Do
 
-There are several ways of editing your application.
+AutomationAid focuses on digital tools that make day-to-day business work faster, clearer, and easier to manage:
 
-**Use Lovable**
+- Websites and landing pages for service businesses
+- E-commerce storefronts and product experiences
+- Housing, booking, and operational software
+- AI integrations for repetitive workflows
+- Automation between existing tools, forms, CRMs, email, and internal processes
+- Technical consulting for teams that need a clear implementation path
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## Company Goals
 
-Changes made via Lovable will be committed automatically to this repo.
+Our work is guided by a few simple goals:
 
-**Use your preferred IDE**
+- Build software that solves real business problems, not demo problems.
+- Keep clients informed with clear scope, visible tradeoffs, and honest timelines.
+- Use automation where it reduces manual work, errors, or response time.
+- Keep interfaces simple enough for real teams to use every day.
+- Create systems that can grow without locking the client into confusion.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## How We Work
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+We prefer direct communication and visible progress. A typical project starts with understanding the business process, then moves into a focused build with working previews, feedback, and iteration.
 
-Follow these steps:
+We care about:
+
+- Clear requirements before building
+- Fast prototypes when the idea needs validation
+- Maintainable code over fragile shortcuts
+- Responsive design across desktop and mobile
+- SEO basics, performance, accessibility, and clean content structure
+- Practical documentation so future changes are easier
+
+## This Repository
+
+This repository contains the AutomationAid website, service pages, and Bulgarian blog.
+
+The application is built with:
+
+- Vite
+- React
+- TypeScript
+- Tailwind CSS
+- shadcn/ui components
+
+## Project Structure
+
+```text
+src/                  Frontend application source
+src/components/       Shared UI and page sections
+src/pages/            Main website and service landing pages
+public/               Static public assets
+scripts/              Build and SEO helper scripts
+deploy/nginx/         Production Nginx routing
+dist/                 Production build output
+```
+
+## Local Development
+
+Install dependencies:
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+npm install
+```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+Run the frontend:
 
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```sh
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Build the production site:
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```sh
+npm run build
+```
 
-**Use GitHub Codespaces**
+Preview the production build:
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```sh
+npm run preview
+```
 
-## What technologies are used for this project?
+Run tests:
 
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+```sh
+npm run test
+```
 
 ## Optional analytics and demo embed
 
@@ -72,14 +106,14 @@ VITE_ANALYTICS_DOMAIN=automationaid.eu
 
 The site sends pageview events to the Plausible Events API only after consent and stops sending them when consent is withdrawn. Page URLs omit query parameters and fragments. The public website uses locally hosted fonts. Their license texts are in `public/fonts`.
 
-## How can I deploy this project?
+## Production
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+AutomationAid runs on `Hetzner-main`, administered through `aa-cli`. Nginx serves the frontend build from `/var/www/automation-aid/dist` and proxies `/api/` to the separate `automationaid-api.service`. The API reads its credentials and `CONTACT_RECIPIENT` from its server environment file.
 
-## Can I connect a custom domain to my Lovable project?
+Build and test a release in a separate directory. Keep the previous `dist` and Nginx configuration before activation. Run `nginx -t` before reload, then verify the homepage, blog, sitemap, redirects, and `/api/health` through HTTPS.
 
-Yes, you can!
+Blog content lives in `src/pages/blog/blog-data.json`. The production build generates the blog HTML and sitemap entries from this data.
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## Transparency
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+We want the public-facing code and content around AutomationAid to reflect how we work with clients: clear, direct, and easy to verify. If something is important to the business, it should be understandable by the business.
