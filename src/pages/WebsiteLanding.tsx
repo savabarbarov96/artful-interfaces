@@ -257,9 +257,9 @@ const WebsiteLanding = () => {
               icon: Building2,
             },
             {
-              title: "Онлайн магазин",
+              title: "Изработка на онлайн магазин",
               description:
-                "eCommerce платформа с checkout оптимизация, Speedy и Еконт интеграции.",
+                "Продавате продукти във физически обект? Добавете онлайн каталог, плащания и доставка с Еконт или Speedy.",
               href: "/ecommerce-store",
               icon: ShoppingCart,
             },

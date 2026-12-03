@@ -1,25 +1,17 @@
+import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/sections/Footer";
 import Contact from "@/components/sections/Contact";
 import Proposition from "@/components/sections/Proposition";
 import SEOHead from "@/components/landing/SEOHead";
 import LandingHero from "@/components/landing/LandingHero";
-import FeatureGrid from "@/components/landing/FeatureGrid";
 import ProcessSteps from "@/components/landing/ProcessSteps";
-import SocialProof from "@/components/landing/SocialProof";
 import LandingCTA from "@/components/landing/LandingCTA";
 import Testimonials from "@/components/sections/Testimonials";
 import Pricing from "@/components/sections/Pricing";
 import FAQSection, { type FAQItem } from "@/components/landing/FAQSection";
 import RelatedServices from "@/components/landing/RelatedServices";
-import { Helmet } from "react-helmet-async";
 import {
-  Store,
-  Truck,
-  Smartphone,
-  ShoppingCart,
-  CreditCard,
-  BarChart3,
   ArrowRight,
   ExternalLink,
   CheckCircle2,
@@ -35,68 +27,69 @@ const demoUrl = "https://demo.automationaid.eu";
 
 const featureShowcase = [
   {
-    title: "Цялостен eCommerce дизайн",
+    title: "Продуктов каталог за вашия асортимент",
     description:
-      "Модерен storefront с фокус върху продуктите, мобилно пазаруване и висок процент завършени поръчки.",
+      "Клиентите разглеждат продуктите от магазина ви, проверяват цена и наличност и избират вариант като размер или цвят.",
     image: "/clients/hero_section_website.png",
-    alt: "Модерен дизайн за онлайн магазин",
+    alt: "Начална страница на примерен онлайн магазин",
     points: [
-      "Категории и филтри за бързо намиране",
-      "Визуално силна начална страница",
-      "Оптимизиран UX за повече поръчки",
+      "Категории и филтри за намиране на продукти",
+      "Продуктови страници със снимки, описания и варианти",
+      "Количка, удобна и за поръчки от телефон",
     ],
   },
   {
-    title: "Интегрирани доставки в checkout",
+    title: "Доставка и плащане при поръчка",
     description:
-      "Speedy, Еконт, вземане от магазин и куриер по избор директно в процеса на поръчка.",
+      "Уточняваме как ще изпращате поръчките и как ще приемате плащания. Можем да настроим Еконт или Speedy и вземане на място, ако предлагате тази възможност.",
     image: "/clients/Integrations.png",
-    alt: "Опции за доставка в checkout",
+    alt: "Примерни настройки за доставка в онлайн магазин",
     points: [
-      "Автоматично изчисляване на доставка",
-      "По-малко изоставени колички",
-      "Ясен и бърз checkout flow",
+      "Доставка до офис или адрес според настройките на куриера",
+      "Цена на доставка при поръчка според интеграцията",
+      "Наложен платеж, банков превод или онлайн плащане с карта",
     ],
   },
   {
-    title: "Админ панел + мобилно пазаруване",
+    title: "Управление на продукти и поръчки",
     description:
-      "Управлявайте каталог, поръчки и наличности от админ панел, докато клиентите пазаруват удобно от телефон.",
+      "Екипът ви редактира продукти, цени и наличности през административния панел и вижда кои онлайн поръчки са за обработка.",
     image: "/clients/smart_shopping_cart_options.png",
-    alt: "Админ панел и мобилна количка",
+    alt: "Примерен изглед на количка в онлайн магазин",
     points: [
-      "Лесно добавяне и редакция на продукти",
-      "Контрол на поръчки в реално време",
-      "Респонсив изживяване за крайния клиент",
+      "Самостоятелно добавяне и редактиране на артикули",
+      "Списък с поръчки за обработка",
+      "Актуализиране на наличности в онлайн магазина",
+      "Преглед на продажбите и средната стойност на поръчка",
     ],
   },
 ];
 
 const ecommerceFaqs: FAQItem[] = [
   {
-    question: "Колко продукта може да поддържа магазинът?",
+    question: "Трябва ли да кача всички продукти още при старта?",
     answer:
-      "Няма ограничение за броя продукти. Платформата е оптимизирана за каталози от 10 до 10,000+ продукта с категории, вариации и филтри.",
+      "Можете да започнете с избрани категории или най-търсените артикули, които държите в наличност и можете да изпращате. Подгответе снимки, цени, описания и варианти като размер или цвят. Можете да добавяте продукти през административния панел и след пускането.",
   },
   {
-    question: "Интегрирани ли са Speedy и Еконт?",
+    question: "Как да управлявам наличността във физическия и онлайн магазина?",
     answer:
-      "Да, интеграцията със Speedy и Еконт е включена. Клиентите виждат автоматично изчислени цени за доставка директно в checkout процеса.",
+      "При обща наличност уточняваме кой и кога ще я обновява. Ако вече използвате касов или складов софтуер, посочете коя система ползвате. Ще проверим какви възможности има за свързване според конкретния софтуер.",
   },
   {
-    question: "Какви методи за плащане поддържате?",
+    question: "Мога ли да изпращам с Еконт или Speedy и да предлагам вземане на място?",
     answer:
-      "Интегрираме подходящите за вашия бизнес payment решения — наложен платеж, банков превод, и онлайн плащане с карта чрез Stripe или подобен доставчик.",
+      "Да. Уточняваме с кой куриер работите, къде доставяте и как да се изчислява цената при поръчка. При вземане от магазина определяме как клиентът ще разбира кога поръчката е готова.",
   },
   {
-    question: "Мога ли да управлявам магазина сам?",
+    question: "Какви плащания могат да избират клиентите?",
     answer:
-      "Да, всеки магазин включва админ панел за управление на продукти, поръчки, наличности и цени. Не е нужно програмиране.",
+      "Можем да настроим наложен платеж, банков превод и онлайн плащане с карта чрез Stripe или друг подходящ доставчик. Изборът зависи от начина, по който приемате плащания и изпращате поръчки.",
   },
   {
-    question: "Колко бързо ще бъде готов магазинът?",
+    question: "Кой план включва онлайн магазин и от какво зависи срокът?",
     answer:
-      "Стандартен e-commerce проект е готов за 3-4 седмици, включително продуктов каталог, checkout, куриерски интеграции и SEO настройка.",
+      "Онлайн магазинът е част от плана „Бизнес уебсайт“. Срокът зависи от готовността на продуктовия каталог, начина на обновяване на наличностите и избраните интеграции за плащане и доставка.",
   },
 ];
 
@@ -107,20 +100,10 @@ const EcommerceStoreLanding = () => {
       {
         "@type": "Service",
         name: "Изработка на онлайн магазин",
-        provider: {
-          "@type": "Organization",
-          name: "Automation Aid",
-          url: "https://automationaid.eu",
-        },
-        serviceType: "E-commerce development",
+        provider: { "@id": "https://automationaid.eu/#organization" },
+        serviceType: "Изработка на онлайн магазин",
         areaServed: "BG",
         url: "https://automationaid.eu/ecommerce-store",
-        offers: {
-          "@type": "Offer",
-          url: demoUrl,
-          description:
-            "Демо на e-commerce платформа с checkout и куриерски интеграции",
-        },
       },
       {
         "@type": "BreadcrumbList",
@@ -153,37 +136,27 @@ const EcommerceStoreLanding = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="Онлайн магазин | Automation Aid — eCommerce с демо"
-        description="Изработка на онлайн магазин с модерен дизайн, мобилна версия, checkout, Speedy и Еконт интеграции. Вижте live демо на demo.automationaid.eu."
+        title="Изработка на онлайн магазин | Automation Aid"
+        description="Имате физически магазин? Изграждаме онлайн магазин с продуктов каталог, плащания и доставка с Еконт или Speedy. Разгледайте работещо демо."
         canonical="https://automationaid.eu/ecommerce-store"
-        ogImage="/clients/smart_shopping_cart_options.png"
+        ogImage="/og-ecommerce-store.webp"
         structuredData={structuredData}
       />
-
-      <Helmet>
-        <meta
-          name="keywords"
-          content="изработка на онлайн магазин, ecommerce сайт, онлайн магазин с Еконт, онлайн магазин със Speedy, checkout оптимизация, web shop development"
-        />
-      </Helmet>
 
       <Header />
 
       <main>
         <LandingHero
-          eyebrow="eCommerce решения"
+          eyebrow="За търговци"
           title={
             <>
-              <span className="block">Онлайн магазин, който</span>
-              <span className="block text-[#FF6B35]">конвертира повече</span>
-              <span className="block">и се управлява</span>
-              <span className="block text-[#FF6B35]">лесно всеки ден</span>
+              Изработка на <span className="text-signal">онлайн магазин</span>
             </>
           }
-          subtitle="Проектираме и разработваме e-commerce платформи с фокус върху реални поръчки: бърз checkout, куриерски интеграции и отлично мобилно изживяване."
-          ctaText="Вижте live демо"
-          ctaHref={demoUrl}
-          secondaryCta={{ text: "Разгледайте функционалностите", href: "#features" }}
+          subtitle="Имате физически магазин? Изграждаме онлайн магазин за вашите продукти с каталог, поръчки от телефон, плащане и доставка с Еконт или Speedy."
+          ctaText="Заяви проекта сега"
+          ctaOpensWizard
+          secondaryCta={{ text: "Разгледайте демото", href: "#demo" }}
           technologies={[
             "React",
             "TypeScript",
@@ -196,19 +169,15 @@ const EcommerceStoreLanding = () => {
           ]}
         />
 
-        <section className="section-padding relative overflow-hidden bg-[hsl(220,30%,99%)]">
+        <section id="demo" className="section-padding scroll-mt-24 relative overflow-hidden bg-[hsl(220,30%,99%)]">
           <div className="absolute inset-0 bg-geometric-grid opacity-25" />
           <div className="container relative z-10">
             <div className="max-w-4xl mx-auto text-center mb-12">
-              <span className="text-label text-primary mb-4 block font-body font-medium tracking-[0.2em]">
-                Централно демо
-              </span>
               <h2 className="text-display-lg text-foreground font-display mb-5">
-                Тествайте платформата в реална среда
+                Демо на онлайн магазина
               </h2>
               <p className="text-foreground text-xl md:text-2xl font-display font-medium italic">
-                Демото е ключовата част от тази услуга: виждате работеща версия,
-                преминавате през клиентския flow и оценявате UX преди старт.
+                Разгледайте каталога, отворете продукт и го добавете в количката. Ще видите как клиентите преминават през стъпките за поръчка.
               </p>
             </div>
 
@@ -217,7 +186,7 @@ const EcommerceStoreLanding = () => {
                 <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 border border-primary/20">
                   <ExternalLink className="w-4 h-4 text-primary" />
                   <span className="font-body text-sm text-primary font-medium">
-                    Live Demo: demo.automationaid.eu
+                    demo.automationaid.eu
                   </span>
                 </div>
                 <Button className="bg-blue-gradient text-white hover:shadow-blue" asChild>
@@ -231,7 +200,7 @@ const EcommerceStoreLanding = () => {
               <div className="rounded-xl overflow-hidden border border-border">
                 <iframe
                   src={demoUrl}
-                  title="Automation Aid Ecommerce Demo"
+                  title="Демо на онлайн магазин от Automation Aid"
                   className="w-full h-[560px] bg-white"
                   loading="lazy"
                   referrerPolicy="strict-origin-when-cross-origin"
@@ -251,12 +220,8 @@ const EcommerceStoreLanding = () => {
           <div className="absolute inset-0 bg-mesh opacity-40" />
           <div className="container relative z-10 space-y-8">
             <div className="max-w-2xl">
-              <span className="text-label text-primary mb-4 block font-body font-medium tracking-[0.2em]">
-                Ключови функционалности
-              </span>
               <h2 className="text-display-lg text-foreground font-display">
-                Реални възможности за
-                <span className="text-accent-italic"> e-commerce растеж</span>
+                Какво включва <span className="text-accent-italic">онлайн магазинът</span>
               </h2>
             </div>
 
@@ -297,97 +262,38 @@ const EcommerceStoreLanding = () => {
           </div>
         </section>
 
-        <FeatureGrid
-          eyebrow="Защо този тип платформа"
-          title={
-            <>
-              Изградена за скорост, продажби и
-              <span className="text-accent-italic"> мащабиране</span>
-            </>
-          }
-          subtitle="Получавате не само дизайн, а e-commerce система, която поддържа растежа на бизнеса ви."
-          features={[
-            {
-              icon: Store,
-              title: "Пълен продуктов каталог",
-              description:
-                "Категории, вариации, цени и наличности в ясна структура за клиента и екипа ви.",
-            },
-            {
-              icon: ShoppingCart,
-              title: "Checkout оптимизация",
-              description:
-                "Съкратени стъпки за поръчка и ясна информация за доставка и плащане.",
-            },
-            {
-              icon: Truck,
-              title: "Куриерски интеграции",
-              description:
-                "Свързване със Speedy и Еконт за по-бърза обработка и по-малко ръчни грешки.",
-            },
-            {
-              icon: Smartphone,
-              title: "Mobile-first изживяване",
-              description:
-                "Оптимизирана мобилна версия за клиенти, които пазаруват основно през телефон.",
-            },
-            {
-              icon: CreditCard,
-              title: "Гъвкави методи за плащане",
-              description:
-                "Интеграция на подходящи payment решения според бизнес модела ви.",
-            },
-            {
-              icon: BarChart3,
-              title: "Аналитика и решения",
-              description:
-                "Проследявате продажби, средна поръчка и ключови стъпки във funnel-а.",
-            },
-          ]}
-        />
-
         <ProcessSteps
-          eyebrow="Как стартираме"
+          eyebrow="Как работим"
           title={
             <>
-              От demo до
-              <span className="text-accent-italic"> работещ магазин</span>
+              От физически магазин до <span className="text-accent-italic">първите онлайн поръчки</span>
             </>
           }
           steps={[
             {
               number: "01",
-              title: "Демо и консултация",
+              title: "Избираме с кои продукти да стартирате",
               description:
-                "Минаваме през live демото и уточняваме каталога, доставките и нужните интеграции.",
+                "Уточняваме кои артикули ще продавате онлайн и какви снимки, цени, описания и варианти вече имате.",
             },
             {
               number: "02",
-              title: "UX и структура",
+              title: "Уточняваме наличностите и доставките",
               description:
-                "Планираме навигация, продуктови страници, checkout процес и основни conversion точки.",
+                "Планираме кой обновява наличностите, как клиентите плащат и как екипът ви изпраща или предава поръчките.",
             },
             {
               number: "03",
-              title: "Разработка",
+              title: "Изграждаме магазина и тестваме поръчките",
               description:
-                "Изграждаме магазина, свързваме плащания и куриери, и настройваме SEO основите.",
+                "Подготвяме каталога, свързваме избраните плащания и куриерски услуги и проверяваме поръчка от телефон до обработката ѝ в панела.",
             },
             {
               number: "04",
-              title: "Пускане и оптимизация",
+              title: "Пускаме магазина",
               description:
-                "Стартираме, следим данните и подобряваме ключови елементи за повече поръчки.",
+                "Показваме на екипа ви как да редактира продукти и да обработва поръчки. Настройваме SEO основите за страниците на магазина.",
             },
-          ]}
-        />
-
-        <SocialProof
-          stats={[
-            { value: "2", label: "сек. целево зареждане", suffix: "с" },
-            { value: "4", label: "основни checkout стъпки", suffix: "" },
-            { value: "24", label: "ч. отговор от екипа", suffix: "ч" },
-            { value: "100", label: "% custom workflow", suffix: "%" },
           ]}
         />
 
@@ -395,7 +301,30 @@ const EcommerceStoreLanding = () => {
 
         <Testimonials />
 
-        <FAQSection faqs={ecommerceFaqs} />
+        <FAQSection title="Въпроси преди да започнете онлайн продажби" faqs={ecommerceFaqs} />
+
+        <section className="section-padding bg-white" aria-labelledby="retail-guides">
+          <div className="container max-w-3xl">
+            <h2 id="retail-guides" className="text-display-lg text-foreground font-display mb-4">
+              Как да подготвите стоката за онлайн продажби
+            </h2>
+            <p className="text-muted-foreground font-body leading-relaxed">
+              Ако продавате от една и съща наличност на място и онлайн, планирайте как екипът ви ще отписва стоката и ще обработва пратките.
+            </p>
+            <ul className="mt-5 space-y-3">
+              <li>
+                <Link to="/blog/skladov-softuer" className="font-semibold text-machine-deep underline underline-offset-4">
+                  Как да изберете складов софтуер
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog/kurieri-i-skladova-nalichnost" className="font-semibold text-machine-deep underline underline-offset-4">
+                  Как да организирате куриерите и наличностите
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </section>
 
         <RelatedServices
           services={[
@@ -438,15 +367,10 @@ const EcommerceStoreLanding = () => {
         />
 
         <LandingCTA
-          title={
-            <>
-              Прегледайте демото и стартирайте
-              <span className="font-display italic text-white/90"> eCommerce проекта си</span>
-            </>
-          }
-          subtitle="Вижте как работи платформата в реално време и получете персонална оферта според вашия каталог и обем поръчки."
-          ctaText="Отвори demo.automationaid.eu"
-          ctaHref={demoUrl}
+          title="Да подготвим вашия онлайн магазин"
+          subtitle="Разкажете ни какво продавате, как следите наличностите и как искате да доставяте поръчките."
+          ctaText="Заяви проекта сега"
+          ctaOpensWizard
         />
 
         <Contact />

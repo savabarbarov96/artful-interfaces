@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowDown } from "lucide-react";
 import heroBlocks from "@/assets/hero section.png";
 import { Cross } from "@/components/home/primitives";
+import { Link } from "react-router-dom";
 import { useProjectWizard } from "@/components/wizard/ProjectWizard";
 
 const technologies = [
@@ -84,6 +85,13 @@ const Hero = () => {
                 <ArrowDown className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
               </a>
             </div>
+
+            <p className="font-plex text-sm text-ink/70 mt-7">
+              Имате физически магазин?{" "}
+              <Link to="/ecommerce-store" className="font-semibold text-machine-deep underline underline-offset-4">
+                Изработка на онлайн магазин
+              </Link>
+            </p>
 
             <div className="flex items-center gap-3 mt-9 animate-fade-up delay-500">
               <span className="w-1.5 h-1.5 rounded-full bg-machine animate-pulse" />

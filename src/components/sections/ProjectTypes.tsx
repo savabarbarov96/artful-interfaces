@@ -6,7 +6,6 @@ interface ProjectType {
   id: number;
   title: string;
   description: string;
-  seoDescription: string;
   mediaType: "video" | "image";
   mediaUrl: string;
   features: string[];
@@ -19,7 +18,6 @@ const projectTypes: ProjectType[] = [
     id: 1,
     title: "Сайтове за услуги",
     description: "Подходящи за специалисти и фирми, предлагащи услуги. Проектирани да представят вашата експертиза и да генерират запитвания от клиенти.",
-    seoDescription: "Професионални уеб сайтове за услуги с модерен дизайн, SEO оптимизация и мобилна адаптивност. Идеални за застраховки, адвокати, консултанти и други услугови бизнеси.",
     mediaType: "video",
     mediaUrl: "/clients/wetransportit_desktop.mp4",
     features: ["Лендинг страници", "Портфолио секции", "Контактни форми", "SEO оптимизация"],
@@ -29,8 +27,7 @@ const projectTypes: ProjectType[] = [
   {
     id: 2,
     title: "Онлайн магазини",
-    description: "Пълнофункционални e-commerce платформи с управление на продукти, плащания и доставки. Готови за скалиране от ден едно.",
-    seoDescription: "Модерни онлайн магазини с персонализиран дизайн, интуитивна навигация, бърз checkout процес и интеграция с платежни системи. Уникален ecommerce сайт за CustomDecor със 100+ продукта, автоматизирано управление на инвентар и безпроблемен потребителски опит.",
+    description: "Онлайн магазини с продуктов каталог, плащания и доставки. Подходящи за търговци, които искат да продават и извън физическия си обект.",
     mediaType: "video",
     mediaUrl: "/clients/OnlineShop_customdecor.mp4",
     features: ["Продуктов каталог", "Кошница и плащания", "Управление на поръчки", "Интеграции с куриери"],
@@ -41,7 +38,6 @@ const projectTypes: ProjectType[] = [
     id: 3,
     title: "Корпоративни сайтове",
     description: "Професионално онлайн присъствие за средни и големи компании. Многоезични, с интегрирани CMS системи и разширена функционалност.",
-    seoDescription: "Корпоративни уеб сайтове с професионален дизайн, многоезична поддръжка, CMS интеграция и корпоративни функции за големи организации.",
     mediaType: "video",
     mediaUrl: "/clients/WebsiteDesktopKostova.mp4",
     features: ["Многоезичност", "CMS интеграция", "Разширена сигурност", "Корпоративен дизайн"],
@@ -52,7 +48,6 @@ const projectTypes: ProjectType[] = [
     id: 4,
     title: "Уеб приложения",
     description: "Персонализирани уеб приложения за специфични бизнес нужди. От прости инструменти до сложни вътрешни системи.",
-    seoDescription: "Персонализирани уеб приложения и SaaS платформи с модерна архитектура, API интеграции, реално-време данни и автоматизация на бизнес процеси.",
     mediaType: "video",
     mediaUrl: "/clients/WebsiteDesktopShelepko.mp4",
     features: ["Потребителски панели", "API интеграции", "Реално време данни", "Автоматизации"],
@@ -282,11 +277,6 @@ const ProjectTypes = () => {
                 Поискайте оферта
                 <ArrowRight className="w-4 h-4 text-signal group-hover:translate-x-1 transition-transform" />
               </a>
-
-              {/* SEO copy for crawlers */}
-              <div className="sr-only" aria-hidden="true">
-                {activeProject.seoDescription}
-              </div>
             </div>
           </div>
 
@@ -381,7 +371,7 @@ const ProjectTypes = () => {
                     <div className="aspect-[16/9]">
                       <img
                         src={activeProject.mediaUrl}
-                        alt={`${activeProject.title} - ${activeProject.seoDescription}`}
+                        alt={`Примерен проект — ${activeProject.title}`}
                         loading="lazy"
                         className="w-full h-full object-cover block"
                       />
