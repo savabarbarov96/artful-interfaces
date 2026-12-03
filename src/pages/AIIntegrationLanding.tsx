@@ -68,11 +68,11 @@ const aiServiceSchema = {
       provider: {
         "@type": "Organization",
         name: "Automation Aid",
-        url: "https://automationaid.bg",
+        url: "https://automationaid.eu",
       },
       serviceType: "AI integration and automation",
       areaServed: "BG",
-      url: "https://automationaid.bg/ai-integration",
+      url: "https://automationaid.eu/ai-integration",
       description:
         "Чатботове, автоматизация на процеси, предиктивна аналитика и custom AI модели за бизнеса.",
     },
@@ -83,13 +83,13 @@ const aiServiceSchema = {
           "@type": "ListItem",
           position: 1,
           name: "Начало",
-          item: "https://automationaid.bg/",
+          item: "https://automationaid.eu/",
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "AI Интеграция",
-          item: "https://automationaid.bg/ai-integration",
+          item: "https://automationaid.eu/ai-integration",
         },
       ],
     },
@@ -110,7 +110,7 @@ const AIIntegrationLanding = () => {
       <SEOHead
         title="AI Интеграция за бизнеса | Automation Aid"
         description="Чатботове, автоматизация на процеси, предиктивна аналитика и custom AI модели. Внедряваме ChatGPT, Claude и Gemini решения за вашия бизнес."
-        canonical="https://automationaid.bg/ai-integration"
+        canonical="https://automationaid.eu/ai-integration"
         structuredData={aiServiceSchema}
       />
       <Header />

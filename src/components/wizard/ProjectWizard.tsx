@@ -1,3 +1,4 @@
+import { submitContact } from "@/lib/contact";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, X } from "lucide-react";
@@ -141,7 +142,7 @@ const ProjectWizard = ({ open, onOpenChange }: { open: boolean; onOpenChange: (o
 
   // Same field shape as the live /api/contact endpoint (name, email, phone,
   // message); the questionnaire answers travel as a readable message body.
-  // The API rejects empty name/email, so phone-only leads get placeholders.
+  // The API requires a name and a valid email or phone. The name is optional in the wizard.
   const buildPayload = () => {
     const messageLines = [
       "Заявка за проект (въпросник от сайта)",
@@ -156,7 +157,7 @@ const ProjectWizard = ({ open, onOpenChange }: { open: boolean; onOpenChange: (o
     ];
     return {
       name: contact.name.trim() || "Заявка от въпросник",
-      email: contact.email.trim() || "не е посочен",
+      email: contact.email.trim(),
       phone: contact.phone.trim(),
       message: messageLines.join("\n"),
     };
@@ -164,7 +165,7 @@ const ProjectWizard = ({ open, onOpenChange }: { open: boolean; onOpenChange: (o
 
   const handleSubmit = async () => {
     // Soft nudge only — one contact channel is the whole point of the wizard,
-    // but nothing is format-validated and the second click always goes through.
+    // The second click submits the form to the API.
     if (!contact.email.trim() && !contact.phone.trim() && !contactHint) {
       setContactHint(true);
       return;
@@ -172,13 +173,7 @@ const ProjectWizard = ({ open, onOpenChange }: { open: boolean; onOpenChange: (o
     setIsSubmitting(true);
     setSubmitError(false);
     try {
-      const response = await fetch("https://automationaid.eu/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(buildPayload()),
-      });
-      const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.message || "Request failed");
+      await submitContact(buildPayload());
       setSubmitted(true);
     } catch {
       setSubmitError(true);

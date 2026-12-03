@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://automationaid.bg/sitemap.xml
+Sitemap: https://automationaid.eu/sitemap.xml

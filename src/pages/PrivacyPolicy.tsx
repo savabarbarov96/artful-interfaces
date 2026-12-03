@@ -8,7 +8,7 @@ const PrivacyPolicy = () => {
       <SEOHead
         title="Политика за поверителност | Automation Aid"
         description="Политика за поверителност на Automation Aid — как обработваме и защитаваме вашите лични данни."
-        canonical="https://automationaid.bg/privacy-policy"
+        canonical="https://automationaid.eu/privacy-policy"
       />
       <Header />
       <main className="pt-28 lg:pt-32 pb-20">

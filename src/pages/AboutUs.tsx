@@ -125,10 +125,10 @@ const AboutUs = () => {
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "https://automationaid.bg/#organization",
+        "@id": "https://automationaid.eu/#organization",
         name: "Automation Aid",
-        url: "https://automationaid.bg",
-        logo: "https://automationaid.bg/favicon-32x32.png",
+        url: "https://automationaid.eu",
+        logo: "https://automationaid.eu/favicon-32x32.png",
         foundingDate: "2024",
         areaServed: "BG",
         numberOfEmployees: { "@type": "QuantitativeValue", value: 2 },
@@ -139,7 +139,7 @@ const AboutUs = () => {
             jobTitle: "Co-founder & AI Automation Specialist",
             url: "https://www.linkedin.com/in/sava-barbarov-79a898232/",
             award: "ISTQB National Testing Cup 2025 Winner",
-            worksFor: { "@id": "https://automationaid.bg/#organization" },
+            worksFor: { "@id": "https://automationaid.eu/#organization" },
           },
           {
             "@type": "Person",
@@ -147,7 +147,7 @@ const AboutUs = () => {
             jobTitle: "Co-founder & QA Innovation Lead",
             url: "https://www.linkedin.com/in/slav-astinov-6b574b20b/",
             award: "ISTQB World Testing Cup 2025 Global Champion",
-            worksFor: { "@id": "https://automationaid.bg/#organization" },
+            worksFor: { "@id": "https://automationaid.eu/#organization" },
           },
         ],
         contactPoint: {
@@ -165,13 +165,13 @@ const AboutUs = () => {
             "@type": "ListItem",
             position: 1,
             name: "Начало",
-            item: "https://automationaid.bg/",
+            item: "https://automationaid.eu/",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "За нас",
-            item: "https://automationaid.bg/about",
+            item: "https://automationaid.eu/about",
           },
         ],
       },
@@ -183,7 +183,7 @@ const AboutUs = () => {
       <SEOHead
         title="За нас — Екип и история | Automation Aid"
         description="Екип от световни шампиони по софтуерно тестване с опит в ASML и Cisco. Създаваме уебсайтове, AI интеграции и автоматизации за бизнеса."
-        canonical="https://automationaid.bg/about"
+        canonical="https://automationaid.eu/about"
         structuredData={aboutSchema}
       />
       <Header />

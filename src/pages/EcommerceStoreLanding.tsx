@@ -110,11 +110,11 @@ const EcommerceStoreLanding = () => {
         provider: {
           "@type": "Organization",
           name: "Automation Aid",
-          url: "https://automationaid.bg",
+          url: "https://automationaid.eu",
         },
         serviceType: "E-commerce development",
         areaServed: "BG",
-        url: "https://automationaid.bg/ecommerce-store",
+        url: "https://automationaid.eu/ecommerce-store",
         offers: {
           "@type": "Offer",
           url: demoUrl,
@@ -129,13 +129,13 @@ const EcommerceStoreLanding = () => {
             "@type": "ListItem",
             position: 1,
             name: "Начало",
-            item: "https://automationaid.bg/",
+            item: "https://automationaid.eu/",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Онлайн магазин",
-            item: "https://automationaid.bg/ecommerce-store",
+            item: "https://automationaid.eu/ecommerce-store",
           },
         ],
       },
@@ -155,7 +155,7 @@ const EcommerceStoreLanding = () => {
       <SEOHead
         title="Онлайн магазин | Automation Aid — eCommerce с демо"
         description="Изработка на онлайн магазин с модерен дизайн, мобилна версия, checkout, Speedy и Еконт интеграции. Вижте live демо на demo.automationaid.eu."
-        canonical="https://automationaid.bg/ecommerce-store"
+        canonical="https://automationaid.eu/ecommerce-store"
         ogImage="/clients/smart_shopping_cart_options.png"
         structuredData={structuredData}
       />

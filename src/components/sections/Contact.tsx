@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { submitContact } from "@/lib/contact";
 import { useToast } from "@/hooks/use-toast";
 import { Send, Mail, Phone, ArrowRight, CheckCircle2, ClipboardList } from "lucide-react";
 import { useReveal, SectionHead, Cross } from "@/components/home/primitives";
@@ -45,36 +46,27 @@ const Contact = () => {
     setContactFormData({ ...contactFormData, [e.target.name]: e.target.value });
   };
 
-  const buildContactEmail = () => {
-    const subject = `Запитване от сайт - ${selectedService}`;
-    const bodyLines = [
-      "Тип: Контактна форма",
-      `Услуга: ${selectedService}`,
-      `Име: ${contactFormData.name || "Не е попълнено"}`,
-      `Email: ${contactFormData.email || "Не е попълнено"}`,
-      `Телефон: ${contactFormData.phone || "Не е попълнен"}`,
-      "",
-      "Съобщение:",
-      contactFormData.message || "Няма допълнително съобщение",
-    ];
-
-    return `mailto:slav@automationaid.eu?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setIsSubmitting(true);
 
-    await new Promise((resolve) => setTimeout(resolve, 700));
-    window.location.href = buildContactEmail();
-
-    toast({
-      title: "Съобщението е изпратено!",
-      description: "Ще се свържем с вас до 24 часа.",
-    });
-
-    setContactFormData({ name: "", email: "", phone: "", message: "" });
-    setIsSubmitting(false);
+    try {
+      await submitContact({ ...contactFormData, service: selectedService });
+      setContactFormData({ name: "", email: "", phone: "", message: "" });
+      toast({
+        title: "Съобщението е изпратено!",
+        description: "Ще се свържем с вас до 24 часа.",
+      });
+    } catch {
+      toast({
+        title: "Съобщението не беше изпратено",
+        description: "Опитайте отново или се свържете с нас по телефон.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (

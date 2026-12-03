@@ -60,11 +60,11 @@ const trainingServiceSchema = {
       provider: {
         "@type": "Organization",
         name: "Automation Aid",
-        url: "https://automationaid.bg",
+        url: "https://automationaid.eu",
       },
       serviceType: "Corporate AI training",
       areaServed: "BG",
-      url: "https://automationaid.bg/ai-training",
+      url: "https://automationaid.eu/ai-training",
       description:
         "Практическо обучение на екипи за работа с AI инструментите и агентите, които изграждаме — workshop или месечен enablement абонамент.",
     },
@@ -75,13 +75,13 @@ const trainingServiceSchema = {
           "@type": "ListItem",
           position: 1,
           name: "Начало",
-          item: "https://automationaid.bg/",
+          item: "https://automationaid.eu/",
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "AI обучение за служители",
-          item: "https://automationaid.bg/ai-training",
+          item: "https://automationaid.eu/ai-training",
         },
       ],
     },
@@ -102,7 +102,7 @@ const AITrainingLanding = () => {
       <SEOHead
         title="AI обучение за служители | Automation Aid"
         description="Практическо фирмено обучение AI за екипи — върху инструментите и агентите, които изграждаме за вас. Workshop или месечен enablement абонамент."
-        canonical="https://automationaid.bg/ai-training"
+        canonical="https://automationaid.eu/ai-training"
         structuredData={trainingServiceSchema}
       />
       <Header />

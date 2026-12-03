@@ -65,11 +65,11 @@ const complianceServiceSchema = {
       provider: {
         "@type": "Organization",
         name: "Automation Aid",
-        url: "https://automationaid.bg",
+        url: "https://automationaid.eu",
       },
       serviceType: "Compliance readiness consulting",
       areaServed: "BG",
-      url: "https://automationaid.bg/compliance",
+      url: "https://automationaid.eu/compliance",
       description:
         "Подготвяме ви за NIS2, ISO 27001 и GDPR — техническите мерки, документацията и доказателствата — а акредитиран орган ви сертифицира.",
     },
@@ -80,13 +80,13 @@ const complianceServiceSchema = {
           "@type": "ListItem",
           position: 1,
           name: "Начало",
-          item: "https://automationaid.bg/",
+          item: "https://automationaid.eu/",
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Съответствие и сигурност",
-          item: "https://automationaid.bg/compliance",
+          item: "https://automationaid.eu/compliance",
         },
       ],
     },
@@ -107,7 +107,7 @@ const ComplianceLanding = () => {
       <SEOHead
         title="NIS2 съответствие, ISO 27001 и GDPR готовност | Automation Aid"
         description="Подготвяме ви за NIS2, ISO 27001 и GDPR — техническите мерки, документацията и доказателствата. Акредитиран орган ви сертифицира."
-        canonical="https://automationaid.bg/compliance"
+        canonical="https://automationaid.eu/compliance"
         structuredData={complianceServiceSchema}
       />
       <Header />

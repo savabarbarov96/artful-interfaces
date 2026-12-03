@@ -61,11 +61,11 @@ const launchServiceSchema = {
       provider: {
         "@type": "Organization",
         name: "Automation Aid",
-        url: "https://automationaid.bg",
+        url: "https://automationaid.eu",
       },
       serviceType: "Business launch bundle",
       areaServed: "BG",
-      url: "https://automationaid.bg/launch-your-business",
+      url: "https://automationaid.eu/launch-your-business",
       description:
         "Сайт, AI агент и автоматизации в един месечен абонамент — от идея до работещ онлайн бизнес, без начална инвестиция.",
     },
@@ -76,13 +76,13 @@ const launchServiceSchema = {
           "@type": "ListItem",
           position: 1,
           name: "Начало",
-          item: "https://automationaid.bg/",
+          item: "https://automationaid.eu/",
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Стартиране на онлайн бизнес",
-          item: "https://automationaid.bg/launch-your-business",
+          item: "https://automationaid.eu/launch-your-business",
         },
       ],
     },
@@ -103,7 +103,7 @@ const LaunchBusinessLanding = () => {
       <SEOHead
         title="Стартиране на онлайн бизнес | Automation Aid"
         description="От идея до работещ онлайн бизнес: сайт, AI агент и автоматизации — в един месечен абонамент, без начална инвестиция."
-        canonical="https://automationaid.bg/launch-your-business"
+        canonical="https://automationaid.eu/launch-your-business"
         structuredData={launchServiceSchema}
       />
       <Header />

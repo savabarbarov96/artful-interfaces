@@ -564,11 +564,11 @@ const housingServiceSchema = {
       provider: {
         "@type": "Organization",
         name: "Automation Aid",
-        url: "https://automationaid.bg",
+        url: "https://automationaid.eu",
       },
       serviceType: "Property management software",
       areaServed: "BG",
-      url: "https://automationaid.bg/housing-software",
+      url: "https://automationaid.eu/housing-software",
       description:
         "Професионален софтуер за управление на къщи за гости, хотели и ваканционни имоти с Airbnb и Booking.com интеграции.",
     },
@@ -579,13 +579,13 @@ const housingServiceSchema = {
           "@type": "ListItem",
           position: 1,
           name: "Начало",
-          item: "https://automationaid.bg/",
+          item: "https://automationaid.eu/",
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Софтуер за настаняване",
-          item: "https://automationaid.bg/housing-software",
+          item: "https://automationaid.eu/housing-software",
         },
       ],
     },
@@ -608,7 +608,7 @@ const HousingSoftwareLanding = () => {
       <SEOHead
         title="Софтуер за настаняване | Automation Aid"
         description="Софтуер за управление на къщи за гости, хотели и ваканционни имоти. Dashboard, галерия, SEO, Airbnb и Booking.com синхронизация. Заявете демо."
-        canonical="https://automationaid.bg/housing-software"
+        canonical="https://automationaid.eu/housing-software"
         structuredData={housingServiceSchema}
       />
       <Header />

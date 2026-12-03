@@ -64,11 +64,11 @@ const mvpServiceSchema = {
       provider: {
         "@type": "Organization",
         name: "Automation Aid",
-        url: "https://automationaid.bg",
+        url: "https://automationaid.eu",
       },
       serviceType: "Software MVP development",
       areaServed: "BG",
-      url: "https://automationaid.bg/mvp-development",
+      url: "https://automationaid.eu/mvp-development",
       description:
         "Разработка на AI-native MVP за стартиращи основатели — фиксирана цена, 4-6 седмици, пълна собственост на кода.",
     },
@@ -79,13 +79,13 @@ const mvpServiceSchema = {
           "@type": "ListItem",
           position: 1,
           name: "Начало",
-          item: "https://automationaid.bg/",
+          item: "https://automationaid.eu/",
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "MVP разработка",
-          item: "https://automationaid.bg/mvp-development",
+          item: "https://automationaid.eu/mvp-development",
         },
       ],
     },
@@ -106,7 +106,7 @@ const MvpDevelopmentLanding = () => {
       <SEOHead
         title="MVP разработка за стартъпи | Automation Aid"
         description="От идея до работещ AI-native продукт за седмици, не месеци. Фиксирана цена, без нужда от технически съосновател. Разработка на приложение за стартъп."
-        canonical="https://automationaid.bg/mvp-development"
+        canonical="https://automationaid.eu/mvp-development"
         structuredData={mvpServiceSchema}
       />
       <Header />

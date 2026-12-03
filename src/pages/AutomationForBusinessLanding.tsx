@@ -62,11 +62,11 @@ const automationServiceSchema = {
       provider: {
         "@type": "Organization",
         name: "Automation Aid",
-        url: "https://automationaid.bg",
+        url: "https://automationaid.eu",
       },
       serviceType: "Business process automation",
       areaServed: "BG",
-      url: "https://automationaid.bg/automation-for-business",
+      url: "https://automationaid.eu/automation-for-business",
       description:
         "Автоматизираме запитванията, follow-up-а и изпълнението за коучове, създатели и фрийлансъри — на фиксиран месечен абонамент.",
     },
@@ -77,13 +77,13 @@ const automationServiceSchema = {
           "@type": "ListItem",
           position: 1,
           name: "Начало",
-          item: "https://automationaid.bg/",
+          item: "https://automationaid.eu/",
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Автоматизация за самонаети",
-          item: "https://automationaid.bg/automation-for-business",
+          item: "https://automationaid.eu/automation-for-business",
         },
       ],
     },
@@ -104,7 +104,7 @@ const AutomationForBusinessLanding = () => {
       <SEOHead
         title="Автоматизация за малък бизнес | Automation Aid"
         description="Работиш сам? Автоматизираме запитванията, follow-up-а и изпълнението, за да растеш без да наемаш хора — на фиксиран месечен абонамент."
-        canonical="https://automationaid.bg/automation-for-business"
+        canonical="https://automationaid.eu/automation-for-business"
         structuredData={automationServiceSchema}
       />
       <Header />

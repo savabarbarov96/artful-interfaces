@@ -66,11 +66,11 @@ const aiAgentServiceSchema = {
       provider: {
         "@type": "Organization",
         name: "Automation Aid",
-        url: "https://automationaid.bg",
+        url: "https://automationaid.eu",
       },
       serviceType: "Autonomous AI agent development",
       areaServed: "BG",
-      url: "https://automationaid.bg/ai-agents",
+      url: "https://automationaid.eu/ai-agents",
       description:
         "Изграждаме автономни AI агенти за продажби, поддръжка и операции, свързани с вашите данни и инструменти, на setup такса и месечен абонамент.",
     },
@@ -81,13 +81,13 @@ const aiAgentServiceSchema = {
           "@type": "ListItem",
           position: 1,
           name: "Начало",
-          item: "https://automationaid.bg/",
+          item: "https://automationaid.eu/",
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "AI Агенти",
-          item: "https://automationaid.bg/ai-agents",
+          item: "https://automationaid.eu/ai-agents",
         },
       ],
     },
@@ -108,7 +108,7 @@ const AIAgentsLanding = () => {
       <SEOHead
         title="Разработка на AI агенти | Automation Aid"
         description="Изграждаме автономни AI агенти за продажби, поддръжка и операции — не поредният чатбот, а агент, който работи 24/7 като част от екипа ви."
-        canonical="https://automationaid.bg/ai-agents"
+        canonical="https://automationaid.eu/ai-agents"
         structuredData={aiAgentServiceSchema}
       />
       <Header />

@@ -16,10 +16,10 @@ const organizationSchema = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://automationaid.bg/#organization",
+      "@id": "https://automationaid.eu/#organization",
       name: "Automation Aid",
-      url: "https://automationaid.bg",
-      logo: "https://automationaid.bg/favicon-32x32.png",
+      url: "https://automationaid.eu",
+      logo: "https://automationaid.eu/favicon-32x32.png",
       description:
         "Създаваме уебсайтове, AI интеграции и автоматизации, които ускоряват бизнеса ви.",
       areaServed: "BG",
@@ -41,10 +41,10 @@ const organizationSchema = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://automationaid.bg/#website",
-      url: "https://automationaid.bg",
+      "@id": "https://automationaid.eu/#website",
+      url: "https://automationaid.eu",
       name: "Automation Aid",
-      publisher: { "@id": "https://automationaid.bg/#organization" },
+      publisher: { "@id": "https://automationaid.eu/#organization" },
       inLanguage: "bg",
     },
   ],
@@ -56,7 +56,7 @@ const Index = () => {
       <SEOHead
         title="Automation Aid — Изработка на уебсайт, AI интеграции и автоматизация"
         description="Изработка на уебсайт, AI интеграции и автоматизации за българския бизнес. Дизайн, разработка, хостинг, SEO и поддръжка в един месечен план — от 99 €/месец, без начална инвестиция."
-        canonical="https://automationaid.bg/"
+        canonical="https://automationaid.eu/"
         structuredData={organizationSchema}
       />
       <Header />

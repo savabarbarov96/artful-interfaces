@@ -63,11 +63,11 @@ const serviceSchema = {
       provider: {
         "@type": "Organization",
         name: "Automation Aid",
-        url: "https://automationaid.bg",
+        url: "https://automationaid.eu",
       },
       serviceType: "Web development",
       areaServed: "BG",
-      url: "https://automationaid.bg/website",
+      url: "https://automationaid.eu/website",
       description:
         "Професионална изработка на уебсайт с месечен абонамент. Дизайн, разработка, хостинг, SEO и поддръжка.",
     },
@@ -78,13 +78,13 @@ const serviceSchema = {
           "@type": "ListItem",
           position: 1,
           name: "Начало",
-          item: "https://automationaid.bg/",
+          item: "https://automationaid.eu/",
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Изработка на уебсайт",
-          item: "https://automationaid.bg/website",
+          item: "https://automationaid.eu/website",
         },
       ],
     },
@@ -105,7 +105,7 @@ const WebsiteLanding = () => {
       <SEOHead
         title="Изработка на уебсайт | Automation Aid"
         description="Професионална изработка на уебсайт с месечен абонамент. Дизайн, разработка, хостинг, SEO и поддръжка. Без начална инвестиция. До 14 дни."
-        canonical="https://automationaid.bg/website"
+        canonical="https://automationaid.eu/website"
         structuredData={serviceSchema}
       />
       <Header />
