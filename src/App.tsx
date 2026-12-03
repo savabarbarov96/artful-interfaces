@@ -23,6 +23,8 @@ const AIAgentsLanding = lazy(() => import("./pages/AIAgentsLanding"));
 const MvpDevelopmentLanding = lazy(() => import("./pages/MvpDevelopmentLanding"));
 const AITrainingLanding = lazy(() => import("./pages/AITrainingLanding"));
 const ComplianceLanding = lazy(() => import("./pages/ComplianceLanding"));
+const BlogIndex = lazy(() => import("./pages/blog/BlogIndex"));
+const BlogArticle = lazy(() => import("./pages/blog/BlogArticle"));
 
 const queryClient = new QueryClient();
 
@@ -51,6 +53,8 @@ const App = () => (
                 <Route path="/mvp-development" element={<MvpDevelopmentLanding />} />
                 <Route path="/ai-training" element={<AITrainingLanding />} />
                 <Route path="/compliance" element={<ComplianceLanding />} />
+                <Route path="/blog" element={<BlogIndex />} />
+                <Route path="/blog/:slug" element={<BlogArticle />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />
               </Routes>

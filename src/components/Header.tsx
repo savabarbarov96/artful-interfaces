@@ -19,7 +19,8 @@ const serviceLinks = [
 
 const navLinks = [
   { href: "/about", label: "За нас" },
-  { href: "#contact", label: "Контакти" },
+  { href: "/blog", label: "Блог" },
+  { href: "/#contact", label: "Контакти" },
 ];
 
 const Header = () => {

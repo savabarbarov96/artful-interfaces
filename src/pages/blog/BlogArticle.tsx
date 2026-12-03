@@ -27,6 +27,7 @@ const ArticleContent = ({ post }: { post: BlogPost }) => {
         description={post.description}
         canonical={canonical}
         ogImage={post.image}
+        ogImageAlt={post.imageAlt}
         ogType="article"
         structuredData={{
           "@context": "https://schema.org",

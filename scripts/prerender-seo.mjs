@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -6,6 +6,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const distDir = join(__dirname, "..", "dist");
 const ORIGIN = "https://automationaid.eu";
 const DEFAULT_SOCIAL_IMAGE = "/og-home.webp";
+const blog = JSON.parse(readFileSync(join(__dirname, "../src/pages/blog/blog-data.json"), "utf8"));
 const DEFAULT_SOCIAL_ALT =
   "Automation Aid - уебсайтове, AI интеграции и автоматизация";
 
@@ -53,9 +54,9 @@ const routes = [
   {
     path: "/ecommerce-store",
     output: "ecommerce-store.html",
-    title: "Онлайн магазин | Automation Aid — eCommerce с демо",
+    title: "Изработка на онлайн магазин | Automation Aid",
     description:
-      "Изработка на онлайн магазин с модерен дизайн, мобилна версия, checkout, Speedy и Еконт интеграции. Вижте live демо на demo.automationaid.eu.",
+      "Имате физически магазин? Изграждаме онлайн магазин с продуктов каталог, плащания и доставка с Еконт или Speedy. Разгледайте работещо демо.",
     ogImage: "/og-ecommerce-store.webp",
   },
   {
@@ -117,6 +118,76 @@ const esc = (value) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
+const postPath = (slug) => `/blog/${slug}`;
+const blogRoutes = [
+  {
+    path: "/blog",
+    output: "blog.html",
+    title: blog.title,
+    description: blog.description,
+    lastmod: blog.posts.map((post) => post.datePublished).sort().at(-1),
+    body: `
+      <main class="container py-20">
+        <h1 class="font-heading text-3xl">${esc(blog.heading)}</h1>
+        <p>${esc(blog.description)}</p>
+        <ul>${blog.posts.map((post) => `
+          <li><a href="${esc(postPath(post.slug))}">${esc(post.title)}</a>
+            <p>${esc(post.description)}</p>
+          </li>`).join("")}</ul>
+      </main>`,
+  },
+  ...blog.posts.map((post) => ({
+    path: postPath(post.slug),
+    output: `blog/${post.slug}.html`,
+    title: `${post.title} | Automation Aid`,
+    description: post.description,
+    ogImage: post.image,
+    ogImageAlt: post.imageAlt,
+    ogType: "article",
+    lastmod: post.datePublished,
+    body: `
+      <main class="container py-20">
+        <nav aria-label="Навигация"><a href="/">Начало</a> / <a href="/blog">Блог</a></nav>
+        <article class="max-w-3xl">
+          <h1 class="font-heading text-3xl">${esc(post.title)}</h1>
+          <time datetime="${esc(post.datePublished)}">${esc(post.datePublished)}</time>
+          <img src="${esc(post.image)}" alt="${esc(post.imageAlt)}" width="1200" height="630" />
+          ${post.intro.map((paragraph) => `<p>${esc(paragraph)}</p>`).join("")}
+          ${post.sections.map(({ id, heading, paragraphs, items, ordered }) => {
+            const listTag = ordered ? "ol" : "ul";
+            return `<section id="${esc(id)}">
+              <h2 class="font-heading text-2xl">${esc(heading)}</h2>
+              ${paragraphs.map((paragraph) => `<p>${esc(paragraph)}</p>`).join("")}
+              ${items?.length ? `<${listTag}>${items.map((item) => `<li>${esc(item)}</li>`).join("")}</${listTag}>` : ""}
+            </section>`;
+          }).join("")}
+        </article>
+        <nav aria-label="Свързани страници"><ul>
+          ${post.relatedSlugs.map((slug) => {
+            const related = blog.posts.find((entry) => entry.slug === slug);
+            if (!related) throw new Error(`Unknown related blog post: ${slug}`);
+            return `<li><a href="${esc(postPath(slug))}">${esc(related.title)}</a></li>`;
+          }).join("")}
+          ${post.services.map(({ href, label }) => `<li><a href="${esc(href)}">${esc(label)}</a></li>`).join("")}
+        </ul></nav>
+      </main>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      mainEntityOfPage: `${ORIGIN}${postPath(post.slug)}`,
+      url: `${ORIGIN}${postPath(post.slug)}`,
+      articleSection: post.category,
+      headline: post.title,
+      description: post.description,
+      image: `${ORIGIN}${post.image}`,
+      datePublished: post.datePublished,
+      author: { "@type": "Organization", name: "Automation Aid", url: ORIGIN },
+      publisher: { "@type": "Organization", name: "Automation Aid", url: ORIGIN },
+      inLanguage: "bg",
+    },
+  })),
+];
+
 const upsertTag = (html, matcher, tag) => {
   if (matcher.test(html)) {
     return html.replace(matcher, tag);
@@ -136,10 +207,11 @@ function markManagedTags(html) {
   );
 }
 
-for (const route of routes) {
+for (const route of [...routes, ...blogRoutes]) {
   const url = `${ORIGIN}${route.path}`;
   const socialImageUrl = `${ORIGIN}${route.ogImage || DEFAULT_SOCIAL_IMAGE}`;
   let html = route.path === "/" ? shell : shell.replace(verificationTag, "");
+  const imageAlt = esc(route.ogImageAlt || DEFAULT_SOCIAL_ALT);
 
   const tags = [
     [/<title>[\s\S]*?<\/title>/, `<title>${esc(route.title)}</title>`],
@@ -164,6 +236,10 @@ for (const route of routes) {
       `<meta property="og:url" content="${url}" />`,
     ],
     [
+      /<meta property="og:type" content="[^"]*"\s*\/>/,
+      `<meta property="og:type" content="${route.ogType || "website"}" />`,
+    ],
+    [
       /<meta property="og:image" content="[^"]*"\s*\/>/,
       `<meta property="og:image" content="${socialImageUrl}" />`,
     ],
@@ -185,7 +261,7 @@ for (const route of routes) {
     ],
     [
       /<meta property="og:image:alt" content="[^"]*"\s*\/>/,
-      `<meta property="og:image:alt" content="${DEFAULT_SOCIAL_ALT}" />`,
+      `<meta property="og:image:alt" content="${imageAlt}" />`,
     ],
     [
       /<meta name="twitter:title" content="[^"]*"\s*\/>/,
@@ -201,7 +277,7 @@ for (const route of routes) {
     ],
     [
       /<meta name="twitter:image:alt" content="[^"]*"\s*\/>/,
-      `<meta name="twitter:image:alt" content="${DEFAULT_SOCIAL_ALT}" />`,
+      `<meta name="twitter:image:alt" content="${imageAlt}" />`,
     ],
   ];
 
@@ -209,7 +285,16 @@ for (const route of routes) {
     html = upsertTag(html, matcher, tag);
   }
 
-  writeFileSync(join(distDir, route.output), markManagedTags(html), "utf8");
+  if (route.body) {
+    html = html.replace('<div id="root"></div>', () => `<div id="root">${route.body}</div>`);
+  }
+  if (route.schema) {
+    const json = JSON.stringify(route.schema).replace(/</g, "\\u003c");
+    html = html.replace("</head>", () => `<script type="application/ld+json" data-rh="true">${json}</script>\n</head>`);
+  }
+  const output = join(distDir, route.output);
+  mkdirSync(dirname(output), { recursive: true });
+  writeFileSync(output, markManagedTags(html), "utf8");
   console.log(`Prerendered ${route.output}`);
 }
 
@@ -220,3 +305,10 @@ const notFoundHtml = shell
   .replace(/<meta name="robots" content="[^"]*"\s*\/>/, '<meta name="robots" content="noindex, follow" />')
   .replace(/^[ \t]*<link rel="canonical"[^>]*>\r?\n/m, "");
 writeFileSync(join(distDir, "404.html"), markManagedTags(notFoundHtml), "utf8");
+
+const sitemapPath = join(distDir, "sitemap.xml");
+const sitemap = readFileSync(sitemapPath, "utf8");
+const blogEntries = blogRoutes.map(({ path, lastmod }) =>
+  `  <url>\n    <loc>${ORIGIN}${esc(path)}</loc>\n    <lastmod>${esc(lastmod)}</lastmod>\n  </url>`
+).join("\n");
+writeFileSync(sitemapPath, sitemap.replace("</urlset>", () => `${blogEntries}\n</urlset>`), "utf8");

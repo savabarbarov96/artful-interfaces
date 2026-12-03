@@ -8,6 +8,7 @@ interface SEOHeadProps {
   description: string;
   canonical: string;
   ogImage?: string;
+  ogImageAlt?: string;
   ogType?: string;
   siteName?: string;
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
@@ -18,6 +19,7 @@ const SEOHead = ({
   description,
   canonical,
   ogImage = DEFAULT_SOCIAL_IMAGE,
+  ogImageAlt = "Automation Aid - уебсайтове, AI интеграции и автоматизация",
   ogType = "website",
   siteName = "Automation Aid",
   structuredData,
@@ -44,7 +46,7 @@ const SEOHead = ({
       <meta property="og:image:height" content="630" />
       <meta
         property="og:image:alt"
-        content="Automation Aid - уебсайтове, AI интеграции и автоматизация"
+        content={ogImageAlt}
       />
       <meta property="og:site_name" content={siteName} />
       <meta property="og:locale" content="bg_BG" />
@@ -54,7 +56,7 @@ const SEOHead = ({
       <meta name="twitter:image" content={absoluteOgImage} />
       <meta
         name="twitter:image:alt"
-        content="Automation Aid - уебсайтове, AI интеграции и автоматизация"
+        content={ogImageAlt}
       />
       <meta name="robots" content="index, follow" />
       <html lang="bg" />

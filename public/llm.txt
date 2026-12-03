@@ -1,0 +1,19 @@
+# AutomationAid
+
+Canonical AI crawler file: https://automationaid.eu/llms.txt
+
+AutomationAid builds websites, AI integrations, business automation, e-commerce systems, and operational software for companies that want transparent technical delivery.
+
+Core pages:
+
+- https://automationaid.eu/
+- https://automationaid.eu/about
+- https://automationaid.eu/website
+- https://automationaid.eu/ai-integration
+- https://automationaid.eu/housing-software
+- https://automationaid.eu/ecommerce-store
+- https://automationaid.eu/privacy-policy
+- https://automationaid.eu/blog
+
+Sitemap: https://automationaid.eu/sitemap.xml
+Robots: https://automationaid.eu/robots.txt

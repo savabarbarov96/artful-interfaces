@@ -17,6 +17,7 @@ const links = {
   company: [
     { label: "За нас", href: "/about" },
     { label: "Проекти", href: "/#work" },
+    { label: "Блог", href: "/blog" },
     { label: "Контакти", href: "/#contact" },
   ],
 };

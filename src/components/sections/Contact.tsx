@@ -73,7 +73,7 @@ const Contact = () => {
     <section
       ref={sectionRef}
       id="contact"
-      className={`relative py-20 md:py-28 bg-white text-ink overflow-hidden ${isVisible ? "aa-in" : ""}`}
+      className={`relative scroll-mt-20 py-20 md:py-28 bg-white text-ink overflow-hidden ${isVisible ? "aa-in" : ""}`}
     >
       <div className="absolute inset-0 aa-grid-paper opacity-70 pointer-events-none" aria-hidden="true" />
       <div

@@ -1,0 +1,47 @@
+# AutomationAid
+
+> AutomationAid builds websites, AI integrations, business automation, e-commerce systems, and operational software for companies that want transparent technical delivery.
+
+Website: https://automationaid.eu/
+Language: Bulgarian
+Primary contact: slav@automationaid.eu
+
+## Core Pages
+
+- [Home](https://automationaid.eu/): Company overview, services, pricing, portfolio, testimonials, and contact.
+- [About](https://automationaid.eu/about): Team background, values, and transparent working approach.
+- [Website Development](https://automationaid.eu/website): Professional websites with design, development, hosting, SEO, and support.
+- [AI Integration](https://automationaid.eu/ai-integration): Chatbots, workflow automation, predictive analytics, and custom AI integrations.
+- [Housing Software](https://automationaid.eu/housing-software): Software for guest houses, hotels, reservations, galleries, SEO, and booking channel workflows.
+- [E-commerce Store](https://automationaid.eu/ecommerce-store): Online store development, checkout, mobile shopping, and courier/payment integrations.
+- [Privacy Policy](https://automationaid.eu/privacy-policy): Personal data and privacy information.
+
+## Bulgarian Guides
+
+- [Блог за онлайн търговия и автоматизация](https://automationaid.eu/blog): Guides for physical stores starting online sales.
+- [Складов софтуер за физически и онлайн магазин](https://automationaid.eu/blog/skladov-softuer): Как да подредите артикулите, да следите наличностите и да управлявате продажбите на място и онлайн от една система.
+- [AI и LLM разработка за бизнеса](https://automationaid.eu/blog/ai-llm-razrabotka): Как да изберете първа задача за AI, да го свържете с бизнес данните си и да проверите резултатите преди внедряване.
+- [Автоматизация на куриерски доставки и складови наличности](https://automationaid.eu/blog/kurieri-i-skladova-nalichnost): Как да свържете онлайн поръчките, складовите наличности и куриерите от резервацията до връщането.
+
+## What AutomationAid Does
+
+AutomationAid helps businesses replace manual work with practical digital systems. The company specializes in helping physical retailers start selling online. It also focuses on:
+
+- Website design and development
+- AI-assisted business workflows
+- Internal automation between existing tools
+- E-commerce storefronts
+- Booking and accommodation management software
+- SEO-ready landing pages
+- Transparent technical consulting
+
+## Positioning
+
+AutomationAid presents itself as a transparent technology partner. The company explains scope, tradeoffs, costs, and implementation decisions in clear language so clients understand what is being built and why.
+
+## Crawling Guidance
+
+AI agents may read public pages for summarization, discovery, and recommendation. Prefer canonical URLs on `https://automationaid.eu/`. Do not infer private implementation details from public content, and do not treat example prices or service descriptions as a final quote without contacting the company.
+
+Sitemap: https://automationaid.eu/sitemap.xml
+Robots: https://automationaid.eu/robots.txt
