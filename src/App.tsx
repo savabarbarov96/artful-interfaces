@@ -6,7 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import ScrollToTop from "./components/ScrollToTop";
-import Analytics from "./components/Analytics";
+import PrivacyPreferencesProvider from "./components/PrivacyPreferences";
 import { ProjectWizardProvider } from "./components/wizard/ProjectWizard";
 
 const Index = lazy(() => import("./pages/Index"));
@@ -34,32 +34,33 @@ const App = () => (
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <Analytics />
         <BrowserRouter>
-          <ScrollToTop />
-          <ProjectWizardProvider>
-            <Suspense fallback={<div className="min-h-screen bg-background" />}>
-              <Routes>
-                <Route path="/" element={<Index />} />
-                <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-                <Route path="/about" element={<AboutUs />} />
-                <Route path="/website" element={<WebsiteLanding />} />
-                <Route path="/ai-integration" element={<AIIntegrationLanding />} />
-                <Route path="/housing-software" element={<HousingSoftwareLanding />} />
-                <Route path="/ecommerce-store" element={<EcommerceStoreLanding />} />
-                <Route path="/launch-your-business" element={<LaunchBusinessLanding />} />
-                <Route path="/automation-for-business" element={<AutomationForBusinessLanding />} />
-                <Route path="/ai-agents" element={<AIAgentsLanding />} />
-                <Route path="/mvp-development" element={<MvpDevelopmentLanding />} />
-                <Route path="/ai-training" element={<AITrainingLanding />} />
-                <Route path="/compliance" element={<ComplianceLanding />} />
-                <Route path="/blog" element={<BlogIndex />} />
-                <Route path="/blog/:slug" element={<BlogArticle />} />
-                {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </Suspense>
-          </ProjectWizardProvider>
+          <PrivacyPreferencesProvider>
+            <ScrollToTop />
+            <ProjectWizardProvider>
+              <Suspense fallback={<div className="min-h-screen bg-background" />}>
+                <Routes>
+                  <Route path="/" element={<Index />} />
+                  <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                  <Route path="/about" element={<AboutUs />} />
+                  <Route path="/website" element={<WebsiteLanding />} />
+                  <Route path="/ai-integration" element={<AIIntegrationLanding />} />
+                  <Route path="/housing-software" element={<HousingSoftwareLanding />} />
+                  <Route path="/ecommerce-store" element={<EcommerceStoreLanding />} />
+                  <Route path="/launch-your-business" element={<LaunchBusinessLanding />} />
+                  <Route path="/automation-for-business" element={<AutomationForBusinessLanding />} />
+                  <Route path="/ai-agents" element={<AIAgentsLanding />} />
+                  <Route path="/mvp-development" element={<MvpDevelopmentLanding />} />
+                  <Route path="/ai-training" element={<AITrainingLanding />} />
+                  <Route path="/compliance" element={<ComplianceLanding />} />
+                  <Route path="/blog" element={<BlogIndex />} />
+                  <Route path="/blog/:slug" element={<BlogArticle />} />
+                  {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </Suspense>
+            </ProjectWizardProvider>
+          </PrivacyPreferencesProvider>
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>

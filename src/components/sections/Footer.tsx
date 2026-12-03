@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { usePrivacyPreferences } from "@/lib/privacy-preferences";
 
 const links = {
   services: [
@@ -23,6 +24,7 @@ const links = {
 };
 
 const Footer = () => {
+  const { openSettings } = usePrivacyPreferences();
   return (
     <footer className="relative overflow-hidden bg-bone border-t border-ink/10">
       <div className="container py-16 lg:py-20">
@@ -98,13 +100,21 @@ const Footer = () => {
               © {new Date().getFullYear()} Automation Aid. Всички права запазени.
             </p>
 
-            <div className="flex items-center gap-6">
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
               <a
                 href="/privacy-policy"
                 className="font-plexmono text-xs text-ink/60 hover:text-ink tracking-wide transition-colors duration-300"
               >
                 Политика за поверителност
               </a>
+              <button
+                type="button"
+                data-privacy-settings
+                onClick={openSettings}
+                className="font-plexmono text-xs text-ink/60 hover:text-ink tracking-wide transition-colors duration-300"
+              >
+                Настройки за поверителност
+              </button>
               <a
                 href="#"
                 className="font-plexmono text-xs text-ink/60 hover:text-ink tracking-wide transition-colors duration-300"

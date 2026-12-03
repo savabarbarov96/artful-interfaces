@@ -106,7 +106,7 @@ const routes = [
     output: "privacy-policy.html",
     title: "Политика за поверителност | Automation Aid",
     description:
-      "Политика за поверителност на Automation Aid — как обработваме и защитаваме вашите лични данни.",
+      "Как Automation Aid обработва данните от сайта и как да управлявате настройките си за поверителност.",
     ogImage: "/og-privacy-policy.webp",
   },
 ];

@@ -60,17 +60,17 @@ This project is built with:
 - shadcn-ui
 - Tailwind CSS
 
-## Analytics
+## Optional analytics and demo embed
 
-The site can send privacy-friendly, cookie-free analytics via [Plausible](https://plausible.io) — no cookie-consent banner required under GDPR. It is inert by default.
+The privacy controls remember the visitor’s choices in first-party local storage for 180 days. The live shop demo iframe loads only with permission. The direct link to the demo remains available.
 
-To enable it, set `VITE_ANALYTICS_DOMAIN` to your Plausible site domain (e.g. `automationaid.bg`) in your `.env` file or hosting provider's environment variables, then rebuild:
+Plausible pageviews are off by default. To make site statistics available as a separate opt-in, set `VITE_ANALYTICS_DOMAIN` to the configured site in Plausible and rebuild:
 
 ```
-VITE_ANALYTICS_DOMAIN=automationaid.bg
+VITE_ANALYTICS_DOMAIN=automationaid.eu
 ```
 
-Leaving the variable unset renders nothing — no script tag is injected and no third-party request is made.
+The site sends pageview events to the Plausible Events API only after consent and stops sending them when consent is withdrawn. Page URLs omit query parameters and fragments. The public website uses locally hosted fonts. Their license texts are in `public/fonts`.
 
 ## How can I deploy this project?
 

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { usePrivacyPreferences } from "@/lib/privacy-preferences";
 import Header from "@/components/Header";
 import Footer from "@/components/sections/Footer";
 import Contact from "@/components/sections/Contact";
@@ -94,6 +95,7 @@ const ecommerceFaqs: FAQItem[] = [
 ];
 
 const EcommerceStoreLanding = () => {
+  const { choices, openSettings } = usePrivacyPreferences();
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -197,19 +199,27 @@ const EcommerceStoreLanding = () => {
                 </Button>
               </div>
 
-              <div className="rounded-xl overflow-hidden border border-border">
-                <iframe
-                  src={demoUrl}
-                  title="Демо на онлайн магазин от Automation Aid"
-                  className="w-full h-[560px] bg-white"
-                  loading="lazy"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                />
-              </div>
-
-              <p className="text-sm text-muted-foreground mt-4 font-body">
-                Ако браузърът блокира визуализацията, използвайте бутона "Отвори демото".
-              </p>
+              {choices.demo ? (
+                <>
+                  <div className="rounded-xl overflow-hidden border border-border">
+                    <iframe
+                      src={demoUrl}
+                      title="Демо на онлайн магазина на Automation Aid"
+                      className="w-full h-[560px] bg-white"
+                      loading="lazy"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                    />
+                  </div>
+                  <p className="text-sm text-muted-foreground mt-4 font-body">
+                    Ако браузърът блокира визуализацията, използвайте бутона „Отвори демото“.
+                  </p>
+                </>
+              ) : (
+                <div className="rounded-xl border border-border bg-bone p-5 text-ink">
+                  <p className="mb-3 text-sm">Разрешете „Вградено демо на магазина“ в настройките за поверителност, за да го видите тук.</p>
+                  <Button type="button" variant="outline" onClick={openSettings}>Настройки за поверителност</Button>
+                </div>
+              )}
             </div>
           </div>
         </section>
